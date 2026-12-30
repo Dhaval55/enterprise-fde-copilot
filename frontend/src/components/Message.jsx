@@ -2,15 +2,15 @@ import FeedbackButtons from "./FeedbackButtons";
 
 export default function Message({ message, isUser, citations, threadId }) {
   return (
-    <div className={`mb-4 flex gap-3 ${isUser ? "justify-end" : "justify-start"}`}>
+    <div className={`mb-3 sm:mb-4 flex gap-2 sm:gap-3 ${isUser ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[85%] p-3 rounded-2xl shadow-sm ${
+        className={`min-w-0 max-w-[88%] sm:max-w-[85%] p-2.5 sm:p-3 rounded-2xl shadow-sm ${
           isUser
             ? "bg-blue-600 text-white text-right"
             : "bg-white text-gray-900 border border-gray-200"
         }`}
       >
-        <div className="prose-sm text-sm leading-relaxed whitespace-pre-wrap">{message}</div>
+        <div className="prose-sm text-[13px] sm:text-sm leading-relaxed break-words whitespace-pre-wrap">{message}</div>
 
         {!isUser && citations && citations.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1">

@@ -1,6 +1,6 @@
 export default function HitlCard({ orderId, amount, onApprove, onReject }) {
   return (
-    <div className="mt-4 p-5 rounded-xl border border-amber-200 bg-amber-50 shadow-sm">
+    <div className="mt-3 sm:mt-4 p-3 sm:p-5 rounded-xl border border-amber-200 bg-amber-50 shadow-sm">
       <div className="flex items-start gap-3">
         <div className="mt-0.5">
           <svg className="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -13,7 +13,7 @@ export default function HitlCard({ orderId, amount, onApprove, onReject }) {
             Refund of <span className="font-mono font-bold">${amount.toFixed(2)}</span> for order{" "}
             <span className="font-mono font-bold">{orderId}</span> exceeds $50 and needs an agent's approval.
           </p>
-          <div className="mt-4 flex gap-3">
+          <div className="mt-4 flex flex-col sm:flex-row gap-2 sm:gap-3">
             <button
               onClick={onApprove}
               className="flex-1 py-2 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition shadow"

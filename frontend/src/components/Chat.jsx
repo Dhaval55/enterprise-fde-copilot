@@ -334,21 +334,21 @@ export default function Chat() {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
-      <header className="bg-blue-700 text-white px-6 py-4 shadow">
+      <header className="bg-blue-700 text-white px-3 py-3 sm:px-6 sm:py-4 shadow">
         <div className="max-w-4xl mx-auto flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+          <div className="w-8 h-8 shrink-0 bg-blue-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">
             AI
           </div>
           <div>
-            <h1 className="font-semibold text-lg">FDE Support Co-pilot</h1>
-            <p className="text-xs text-blue-200">E-commerce Support & Operations</p>
+            <h1 className="font-semibold text-base sm:text-lg">FDE Support Co-pilot</h1>
+            <p className="text-[11px] sm:text-xs text-blue-200">E-commerce Support & Operations</p>
           </div>
         </div>
       </header>
 
       <main
         ref={messagesContainerRef}
-        className="flex-1 min-h-0 overflow-y-auto p-4 md:p-6"
+        className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 md:p-6"
       >
         <div className="max-w-3xl mx-auto">
           <div className="space-y-2">
@@ -382,16 +382,16 @@ export default function Chat() {
         </div>
       </main>
 
-      <footer className="border-t bg-white px-4 py-3 shadow-sm">
+      <footer className="border-t bg-white px-2 py-2 sm:px-4 sm:py-3 shadow-sm">
         <div className="max-w-3xl mx-auto">
-          <form onSubmit={handleSubmit} className="flex gap-2">
+          <form onSubmit={handleSubmit} className="flex gap-1.5 sm:gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about orders, refunds, or policies…"
               disabled={streaming || hitl !== null}
-              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none disabled:opacity-60"
+              className="min-w-0 flex-1 px-3 py-2.5 sm:px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none disabled:opacity-60"
             />
             {voiceSupported && (
               <button
@@ -400,13 +400,17 @@ export default function Chat() {
                 disabled={streaming || hitl !== null}
                 aria-label={listening ? "Stop voice input" : "Start voice input"}
                 title={listening ? "Listening... click to stop" : "Voice input"}
-                className={`px-3 py-2.5 rounded-xl border transition disabled:opacity-50 ${
+                className={`shrink-0 px-2.5 py-2.5 sm:px-3 rounded-xl border transition disabled:opacity-50 ${
                   listening
                     ? "bg-red-100 border-red-300 text-red-700"
                     : "bg-white border-gray-300 text-gray-700 hover:bg-gray-100"
                 }`}
               >
-                {listening ? "Listening..." : "🎙"}
+                {listening ? (
+                  <span className="text-xs">Listening...</span>
+                ) : (
+                  <span aria-hidden="true">🎙</span>
+                )}
               </button>
             )}
             <button
@@ -415,7 +419,7 @@ export default function Chat() {
               disabled={messages.length <= 1}
               aria-label={speaking ? "Stop reading response" : "Read assistant response aloud"}
               title={speaking ? "Stop reading" : "Read last response aloud"}
-              className={`px-3 py-2.5 rounded-xl border transition disabled:opacity-50 ${
+              className={`shrink-0 px-2.5 py-2.5 sm:px-3 rounded-xl border transition disabled:opacity-50 ${
                 speaking
                   ? "bg-blue-100 border-blue-300 text-blue-700"
                   : "bg-white border-gray-300 text-gray-700 hover:bg-gray-100"
@@ -426,7 +430,7 @@ export default function Chat() {
             <button
               type="submit"
               disabled={!input.trim() || streaming || hitl !== null}
-              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium transition shadow"
+              className="shrink-0 px-3 py-2.5 sm:px-6 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium transition shadow"
             >
               Send
             </button>
