@@ -1,0 +1,20 @@
+# Enterprise FDE Support & Operations Co-pilot - Python Backend Dependencies
+
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.7.4
+python-dotenv==1.0.1
+
+# AI orchestration
+langgraph==0.2.74
+langchain==0.3.27
+langchain-google-genai==2.0.5
+
+# Observability
+langfuse==5.4.0
+
+# MCP
+mcp[cli]==1.5.0
+
+# SQLite is built into Python 3.11+ (no extra dependency needed)
